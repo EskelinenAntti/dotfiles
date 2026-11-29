@@ -28,6 +28,12 @@ gh auth login -p ssh
 mise bootstrap --from git@github.com:EskelinenAntti/dotfiles.git
 ```
 
+To also install the AI tools in `mise.ai.toml`, add `--env ai` ([docs](https://mise.jdx.dev/configuration/environments.html)). Pass it to the update commands too.
+
+```sh
+mise --env ai bootstrap --from git@github.com:EskelinenAntti/dotfiles.git
+```
+
 ## Git email
 
 `git_email` defaults to the personal address. To use another one on a work machine:
