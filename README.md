@@ -1,6 +1,6 @@
 # dotfiles
 
-User config for NixOS and macOS, managed with [mise dotfiles](https://mise.jdx.dev/dotfiles.html) and [mise bootstrap](https://mise.jdx.dev/bootstrap.html).
+macOS user config, managed with [mise dotfiles](https://mise.jdx.dev/dotfiles.html) and [mise bootstrap](https://mise.jdx.dev/bootstrap.html).
 
 | Source | Target | Mode |
 | --- | --- | --- |
@@ -9,25 +9,16 @@ User config for NixOS and macOS, managed with [mise dotfiles](https://mise.jdx.d
 | `mise/config.toml` | `~/.config/mise/config.toml` | symlink |
 | `git/config.tera` | `~/.config/git/config` | template |
 
-`mise bootstrap` also clones [neovim-configuration](https://github.com/EskelinenAntti/neovim-configuration) into `~/.config/nvim`. On macOS it sets fish as the login shell, adding it to `/etc/shells` with sudo if needed. On NixOS the login shell comes from `/etc/nixos`.
+`mise bootstrap` also installs fish with Homebrew, sets it as the login shell, and clones [neovim-configuration](https://github.com/EskelinenAntti/neovim-configuration) into `~/.config/nvim`.
 
-## Bootstrap on macOS
+## Bootstrap
+
+The repo is private, so authenticate git with gh first.
 
 ```sh
-brew install mise fish
+brew install mise gh
+gh auth login
 mise bootstrap --from https://github.com/EskelinenAntti/dotfiles.git
-mise install
-```
-
-## Bootstrap on NixOS
-
-mise, fish and nix-ld come from `/etc/nixos`.
-
-```sh
-gh repo clone EskelinenAntti/dotfiles ~/code/dotfiles
-cd ~/code/dotfiles
-mise trust
-mise bootstrap
 mise install
 ```
 

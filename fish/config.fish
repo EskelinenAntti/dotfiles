@@ -1,3 +1,5 @@
+/opt/homebrew/bin/brew shellenv fish | source
+
 set -gx EDITOR nvim
 set -gx FZF_DEFAULT_OPTS "--walker-skip .git,node_modules,target,build"
 
