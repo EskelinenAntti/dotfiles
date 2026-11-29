@@ -7,6 +7,7 @@ macOS user config, managed with [mise dotfiles](https://mise.jdx.dev/dotfiles.ht
 | `fish/config.fish` | `~/.config/fish/config.fish` | symlink |
 | `gh/config.yml` | `~/.config/gh/config.yml` | symlink |
 | `git/config.tera` | `~/.config/git/config` | template |
+| `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | symlink |
 
 `mise bootstrap` also:
 

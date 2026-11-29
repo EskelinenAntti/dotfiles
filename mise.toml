@@ -6,6 +6,7 @@ prompt = "Git email"
 "~/.config/fish/config.fish" = { source = "fish/config.fish", mode = "symlink" }
 "~/.config/gh/config.yml" = { source = "gh/config.yml", mode = "symlink" }
 "~/.config/git/config" = { source = "git/config.tera", mode = "template" }
+"~/.claude/CLAUDE.md" = { source = "claude/CLAUDE.md", mode = "symlink" }
 
 [bootstrap.repos]
 "~/.config/nvim" = { url = "git@github.com:EskelinenAntti/neovim-configuration.git" }
