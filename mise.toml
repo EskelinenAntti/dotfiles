@@ -8,9 +8,7 @@ prompt = "Git email"
 "~/.config/git/config" = { source = "git/config.tera", mode = "template" }
 "~/.claude" = { source = "claude", mode = "symlink-each" }
 "~/.config/rex" = { source = "rex", mode = "symlink" }
-
-[bootstrap.repos]
-"~/.config/nvim" = { url = "git@github.com:EskelinenAntti/neovim-configuration.git" }
+"~/.config/nvim" = { source = "nvim", mode = "symlink" }
 
 [bootstrap.user]
 login_shell = "fish"
