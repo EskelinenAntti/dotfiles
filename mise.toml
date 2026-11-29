@@ -8,7 +8,7 @@ prompt = "Git email"
 "~/.config/git/config" = { source = "git/config.tera", mode = "template" }
 
 [bootstrap.repos]
-"~/.config/nvim" = { url = "https://github.com/EskelinenAntti/neovim-configuration.git" }
+"~/.config/nvim" = { url = "git@github.com:EskelinenAntti/neovim-configuration.git" }
 
 [bootstrap.user]
 login_shell = "fish"

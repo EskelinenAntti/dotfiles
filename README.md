@@ -16,12 +16,12 @@ macOS user config, managed with [mise dotfiles](https://mise.jdx.dev/dotfiles.ht
 
 ## Bootstrap
 
-Requires an Apple Silicon Mac. The repo is private, so authenticate git with gh first.
+Requires an Apple Silicon Mac. The repo is private, so log in with gh first. It creates an SSH key and adds it to GitHub.
 
 ```sh
 brew install mise gh
-gh auth login
-mise bootstrap --from https://github.com/EskelinenAntti/dotfiles.git
+gh auth login -p ssh
+mise bootstrap --from git@github.com:EskelinenAntti/dotfiles.git
 ```
 
 ## Git email
