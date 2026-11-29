@@ -1,6 +1,6 @@
 # dotfiles
 
-macOS user config, managed with [mise dotfiles](https://mise.jdx.dev/dotfiles.html) and [mise bootstrap](https://mise.jdx.dev/bootstrap.html).
+User config for macOS and NixOS. macOS uses [mise dotfiles](https://mise.jdx.dev/dotfiles.html) and [mise bootstrap](https://mise.jdx.dev/bootstrap.html). NixOS uses the flake in this repo.
 
 | Source | Target | Mode |
 | --- | --- | --- |
@@ -9,6 +9,7 @@ macOS user config, managed with [mise dotfiles](https://mise.jdx.dev/dotfiles.ht
 | `git/config.tera` | `~/.config/git/config` | template |
 | `claude/` | `~/.claude` | symlink each file |
 | `rex/` | `~/.config/rex` | symlink |
+| `nvim/` | `~/.config/nvim` | symlink |
 
 Rex itself is installed manually.
 
@@ -16,7 +17,6 @@ Rex itself is installed manually.
 
 - installs the Homebrew formulae and casks in `[bootstrap.packages]` ([docs](https://mise.jdx.dev/bootstrap/packages/brew.html))
 - sets fish as the login shell
-- clones [neovim-configuration](https://github.com/EskelinenAntti/neovim-configuration) into `~/.config/nvim`
 
 ## Bootstrap
 
@@ -42,4 +42,12 @@ mise dot apply
 ```sh
 mise bootstrap --update
 mise bootstrap --upgrade
+```
+
+## NixOS
+
+The flake builds the whole system: `hosts/nixos/` for the machine and `home/` for home-manager, which installs the packages and links the same configs. `nvim/` is a live symlink to this checkout, so the repo must be at `~/code/dotfiles`. Other configs are copied into the Nix store and update on rebuild.
+
+```sh
+sudo nixos-rebuild switch --flake ~/code/dotfiles#nixos
 ```
