@@ -5,7 +5,6 @@ prompt = "Git email"
 [dotfiles]
 "~/.config/fish/config.fish" = { source = "fish/config.fish", mode = "symlink" }
 "~/.config/gh/config.yml" = { source = "gh/config.yml", mode = "symlink" }
-"~/.config/mise/config.toml" = { source = "mise/config.toml", mode = "symlink" }
 "~/.config/git/config" = { source = "git/config.tera", mode = "template" }
 
 [bootstrap.repos]
@@ -16,3 +15,30 @@ login_shell = "fish"
 
 [bootstrap.packages]
 "brew:fish" = "latest"
+"brew:node" = "latest"
+"brew:go" = "latest"
+"brew:ruby" = "latest"
+"brew:neovim" = "latest"
+"brew:fzf" = "latest"
+"brew:zoxide" = "latest"
+"brew:starship" = "latest"
+"brew:gh" = "latest"
+"brew:lazygit" = "latest"
+"brew:ripgrep" = "latest"
+"brew:fd" = "latest"
+"brew:shellcheck" = "latest"
+"brew:stylua" = "latest"
+"brew:lua-language-server" = "latest"
+"brew:gopls" = "latest"
+"brew:llvm" = "latest"
+"brew:ruby-lsp" = "latest"
+"brew:bash-language-server" = "latest"
+"brew:prettier" = "latest"
+"brew:pyright" = "latest"
+"brew:typescript" = "latest"
+"brew:typescript-language-server" = "latest"
+"brew:vscode-langservers-extracted" = "latest"
+"brew:yaml-language-server" = "latest"
+"brew:tailwindcss-language-server" = "latest"
+"brew-cask:claude-code" = "latest"
+"brew-cask:codex" = "latest"

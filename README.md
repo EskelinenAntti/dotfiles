@@ -6,20 +6,22 @@ macOS user config, managed with [mise dotfiles](https://mise.jdx.dev/dotfiles.ht
 | --- | --- | --- |
 | `fish/config.fish` | `~/.config/fish/config.fish` | symlink |
 | `gh/config.yml` | `~/.config/gh/config.yml` | symlink |
-| `mise/config.toml` | `~/.config/mise/config.toml` | symlink |
 | `git/config.tera` | `~/.config/git/config` | template |
 
-`mise bootstrap` also installs fish with Homebrew, sets it as the login shell, and clones [neovim-configuration](https://github.com/EskelinenAntti/neovim-configuration) into `~/.config/nvim`.
+`mise bootstrap` also:
+
+- installs the Homebrew formulae and casks in `[bootstrap.packages]` ([docs](https://mise.jdx.dev/bootstrap/packages/brew.html))
+- sets fish as the login shell
+- clones [neovim-configuration](https://github.com/EskelinenAntti/neovim-configuration) into `~/.config/nvim`
 
 ## Bootstrap
 
-The repo is private, so authenticate git with gh first.
+Requires an Apple Silicon Mac. The repo is private, so authenticate git with gh first.
 
 ```sh
 brew install mise gh
 gh auth login
 mise bootstrap --from https://github.com/EskelinenAntti/dotfiles.git
-mise install
 ```
 
 ## Git email
@@ -35,6 +37,5 @@ mise dot apply
 
 ```sh
 mise bootstrap --update
-mise dot apply
-mise upgrade
+mise bootstrap --upgrade
 ```
