@@ -1,6 +1,7 @@
 [tools]
 node = "lts"
 go = "latest"
+ruby = "latest"
 neovim = "latest"
 fzf = "latest"
 zoxide = "latest"
@@ -14,6 +15,7 @@ stylua = "latest"
 lua-language-server = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
 "github:clangd/clangd" = "latest"
+"gem:ruby-lsp" = "latest"
 "npm:bash-language-server" = "latest"
 "npm:prettier" = "latest"
 "npm:pyright" = "latest"
@@ -24,3 +26,6 @@ lua-language-server = "latest"
 "npm:@tailwindcss/language-server" = "latest"
 "npm:@anthropic-ai/claude-code" = "latest"
 "npm:@openai/codex" = "latest"
+
+[settings]
+ruby.compile = false
