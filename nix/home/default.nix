@@ -19,16 +19,16 @@ in
   ];
 
   xdg.configFile = {
-    "fish/config.fish".source = ../fish/config.fish;
-    "gh/config.yml".source = ../gh/config.yml;
-    "rex".source = ../rex;
+    "fish/config.fish".source = ../../fish/config.fish;
+    "gh/config.yml".source = ../../gh/config.yml;
+    "rex".source = ../../rex;
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${repo}/nvim";
     "git/config".text =
       builtins.replaceStrings [ "{{ vars.git_email }}" ] [ "antti.eskelinen.dev@gmail.com" ]
-        (builtins.readFile ../git/config.tera);
+        (builtins.readFile ../../git/config.tera);
   };
 
-  home.file.".claude/CLAUDE.md".source = ../claude/CLAUDE.md;
+  home.file.".claude/CLAUDE.md".source = ../../claude/CLAUDE.md;
 
   home.stateVersion = "26.05";
 }
