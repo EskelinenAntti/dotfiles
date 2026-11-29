@@ -4,10 +4,13 @@ macOS user config, managed with [mise dotfiles](https://mise.jdx.dev/dotfiles.ht
 
 | Source | Target | Mode |
 | --- | --- | --- |
-| `fish/config.fish` | `~/.config/fish/config.fish` | symlink |
-| `gh/config.yml` | `~/.config/gh/config.yml` | symlink |
+| `fish/` | `~/.config/fish` | symlink each file |
+| `gh/` | `~/.config/gh` | symlink each file |
 | `git/config.tera` | `~/.config/git/config` | template |
-| `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | symlink |
+| `claude/` | `~/.claude` | symlink each file |
+| `rex/` | `~/.config/rex` | symlink |
+
+Rex itself is installed manually.
 
 `mise bootstrap` also:
 

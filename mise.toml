@@ -3,10 +3,11 @@ default = "antti.eskelinen.dev@gmail.com"
 prompt = "Git email"
 
 [dotfiles]
-"~/.config/fish/config.fish" = { source = "fish/config.fish", mode = "symlink" }
-"~/.config/gh/config.yml" = { source = "gh/config.yml", mode = "symlink" }
+"~/.config/fish" = { source = "fish", mode = "symlink-each" }
+"~/.config/gh" = { source = "gh", mode = "symlink-each" }
 "~/.config/git/config" = { source = "git/config.tera", mode = "template" }
-"~/.claude/CLAUDE.md" = { source = "claude/CLAUDE.md", mode = "symlink" }
+"~/.claude" = { source = "claude", mode = "symlink-each" }
+"~/.config/rex" = { source = "rex", mode = "symlink" }
 
 [bootstrap.repos]
 "~/.config/nvim" = { url = "git@github.com:EskelinenAntti/neovim-configuration.git" }
