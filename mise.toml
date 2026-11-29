@@ -1,0 +1,12 @@
+[vars.git_email]
+default = "antti.eskelinen.dev@gmail.com"
+prompt = "Git email"
+
+[dotfiles]
+"~/.config/fish/config.fish" = { source = "fish/config.fish", mode = "symlink" }
+"~/.config/gh/config.yml" = { source = "gh/config.yml", mode = "symlink" }
+"~/.config/mise/config.toml" = { source = "mise/config.toml", mode = "symlink" }
+"~/.config/git/config" = { source = "git/config.tera", mode = "template" }
+
+[bootstrap.repos]
+"~/.config/nvim" = { url = "https://github.com/EskelinenAntti/neovim-configuration.git" }
