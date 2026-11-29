@@ -9,7 +9,7 @@ User config for NixOS and macOS, managed with [mise dotfiles](https://mise.jdx.d
 | `mise/config.toml` | `~/.config/mise/config.toml` | symlink |
 | `git/config.tera` | `~/.config/git/config` | template |
 
-`mise bootstrap` also clones [neovim-configuration](https://github.com/EskelinenAntti/neovim-configuration) into `~/.config/nvim`.
+`mise bootstrap` also clones [neovim-configuration](https://github.com/EskelinenAntti/neovim-configuration) into `~/.config/nvim`. On macOS it sets fish as the login shell, adding it to `/etc/shells` with sudo if needed. On NixOS the login shell comes from `/etc/nixos`.
 
 ## Bootstrap on macOS
 

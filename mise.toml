@@ -10,3 +10,6 @@ prompt = "Git email"
 
 [bootstrap.repos]
 "~/.config/nvim" = { url = "https://github.com/EskelinenAntti/neovim-configuration.git" }
+
+[bootstrap.user]
+login_shell = "{% if os() == \"macos\" %}fish{% endif %}"
