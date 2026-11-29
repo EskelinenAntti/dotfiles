@@ -22,13 +22,13 @@
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
-        modules = [ ./nix/hosts/nixos/configuration.nix ];
+        modules = [ ./nixos/hosts/nixos/configuration.nix ];
       };
 
       formatter = nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (
         system:
         nixpkgs.legacyPackages.${system}.nixfmt-tree.override {
-          settings.global.excludes = [ "nix/hosts/*/hardware-configuration.nix" ];
+          settings.global.excludes = [ "nixos/hosts/*/hardware-configuration.nix" ];
         }
       );
     };
