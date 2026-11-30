@@ -7,12 +7,12 @@ in
   imports = [
     ./neovim.nix
     ./dev-tools.nix
+    ./git.nix
   ];
 
   home.packages = with pkgs; [
     fzf
     gh
-    git
     lazygit
     starship
     zoxide
@@ -23,9 +23,6 @@ in
     "gh/config.yml".source = ../../gh/config.yml;
     "rex".source = ../../rex;
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${repo}/nvim";
-    "git/config".text =
-      builtins.replaceStrings [ "{{ vars.git_email }}" ] [ "antti.eskelinen.dev@gmail.com" ]
-        (builtins.readFile ../../git/config.tera);
   };
 
   home.file.".claude/CLAUDE.md".source = ../../claude/CLAUDE.md;
