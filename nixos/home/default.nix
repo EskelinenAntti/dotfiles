@@ -1,7 +1,8 @@
 { config, pkgs, ... }:
 
 let
-  repo = "${config.home.homeDirectory}/code/dotfiles";
+  link =
+    path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/code/dotfiles/${path}";
 in
 {
   imports = [
@@ -19,13 +20,13 @@ in
   ];
 
   xdg.configFile = {
-    "fish/config.fish".source = ../../fish/config.fish;
-    "gh/config.yml".source = ../../gh/config.yml;
-    "rex".source = ../../rex;
-    "nvim".source = config.lib.file.mkOutOfStoreSymlink "${repo}/nvim";
+    "fish/config.fish".source = link "fish/config.fish";
+    "gh/config.yml".source = link "gh/config.yml";
+    "rex".source = link "rex";
+    "nvim".source = link "nvim";
   };
 
-  home.file.".claude/CLAUDE.md".source = ../../claude/CLAUDE.md;
+  home.file.".claude/CLAUDE.md".source = link "claude/CLAUDE.md";
 
   home.stateVersion = "26.05";
 }
