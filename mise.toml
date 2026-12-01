@@ -1,14 +1,10 @@
-[vars.git_email]
-default = "antti.eskelinen.dev@gmail.com"
-prompt = "Git email"
-
 [dotfiles]
-"~/.config/fish" = { source = "fish", mode = "symlink-each" }
-"~/.config/gh" = { source = "gh", mode = "symlink-each" }
-"~/.config/git/config" = { source = "git/config.tera", mode = "template" }
-"~/.claude" = { source = "claude", mode = "symlink-each" }
-"~/.config/rex" = { source = "rex", mode = "symlink" }
-"~/.config/nvim" = { source = "nvim", mode = "symlink" }
+"~/.config/fish" = { source = "config/fish", mode = "symlink-each" }
+"~/.config/gh" = { source = "config/gh", mode = "symlink-each" }
+"~/.config/git" = { source = "config/git", mode = "symlink-each" }
+"~/.claude" = { source = "config/claude", mode = "symlink-each" }
+"~/.config/rex" = { source = "config/rex", mode = "symlink" }
+"~/.config/nvim" = { source = "config/nvim", mode = "symlink" }
 
 [bootstrap.user]
 login_shell = "fish"

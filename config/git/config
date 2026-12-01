@@ -22,4 +22,7 @@
 
 [user]
 	name = Antti Eskelinen
-	email = {{ vars.git_email }}
+	email = antti.eskelinen.dev@gmail.com
+
+[include]
+	path = ~/.config/git/local

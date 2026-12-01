@@ -2,6 +2,8 @@
 
 User config for macOS and NixOS. macOS uses [mise dotfiles](https://mise.jdx.dev/dotfiles.html) and [mise bootstrap](https://mise.jdx.dev/bootstrap.html). NixOS uses the flake in this repo.
 
+App configs live in `config/`, one folder per app. `mise.toml` is the macOS entry point and `flake.nix` the NixOS one.
+
 ## Bootstrap
 
 Requires an Apple Silicon Mac. Log in with gh first so it creates an SSH key and adds it to GitHub.
@@ -20,11 +22,10 @@ mise --env ai bootstrap --from git@github.com:EskelinenAntti/dotfiles.git
 
 ## Git email
 
-To use another email on a work machine:
+To use another email on a work machine, override it in `~/.config/git/local`:
 
 ```sh
-mise vars git_email=me@work.example
-mise dot apply
+git config -f ~/.config/git/local user.email me@work.example
 ```
 
 ## Update
