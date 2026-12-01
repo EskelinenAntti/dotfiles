@@ -14,12 +14,6 @@ gh auth login -p ssh
 mise bootstrap --from git@github.com:EskelinenAntti/dotfiles.git
 ```
 
-Add `--env ai` to also install the AI tools in `mise.ai.toml`.
-
-```sh
-mise --env ai bootstrap --from git@github.com:EskelinenAntti/dotfiles.git
-```
-
 ## Git email
 
 To use another email on a work machine, override it in `~/.config/git/local`:
