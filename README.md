@@ -25,6 +25,7 @@ sudo nixos-rebuild switch --flake github:EskelinenAntti/dotfiles#nixos
 ```
 
 ## Upgrade
+
 Upgrade packages and tools.
 
 ```sh
