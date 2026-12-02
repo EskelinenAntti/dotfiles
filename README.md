@@ -24,20 +24,7 @@ App configs are copied into the Nix store, so edits take effect after a rebuild.
 sudo nixos-rebuild switch --flake github:EskelinenAntti/dotfiles#nixos
 ```
 
-## Update
-
-Pull the latest dotfiles and apply them.
-
-```sh
-# macOS
-mise bootstrap --update
-
-# NixOS
-sudo nixos-rebuild switch --refresh --flake github:EskelinenAntti/dotfiles#nixos
-```
-
 ## Upgrade
-
 Upgrade packages and tools.
 
 ```sh
@@ -45,7 +32,7 @@ Upgrade packages and tools.
 mise bootstrap --upgrade
 ```
 
-On NixOS, bump `flake.lock` in a local checkout, push it, then run the update command.
+On NixOS, bump `flake.lock` in a local checkout, push it, then rerun the bootstrap command with `--refresh`.
 
 ```sh
 nix flake update
