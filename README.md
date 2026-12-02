@@ -24,22 +24,6 @@ App configs are copied into the Nix store, so edits take effect after a rebuild.
 sudo nixos-rebuild switch --flake github:EskelinenAntti/dotfiles#nixos
 ```
 
-## Upgrade
-
-Upgrade packages and tools.
-
-```sh
-# macOS
-mise bootstrap --upgrade
-```
-
-On NixOS, bump `flake.lock` in a local checkout, push it, then rerun the bootstrap command with `--refresh`.
-
-```sh
-nix flake update
-git commit -am "update flake inputs" && git push
-```
-
 ## Git email
 
 To use another email on a work machine, override it in `~/.config/git/local`:
