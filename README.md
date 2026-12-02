@@ -24,8 +24,6 @@ App configs are copied into the Nix store, so edits take effect after a rebuild.
 sudo nixos-rebuild switch --flake github:EskelinenAntti/dotfiles#nixos
 ```
 
-From a local checkout, use `--flake .#nixos` instead.
-
 ## Update
 
 Pull the latest dotfiles and apply them.
