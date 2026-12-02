@@ -8,11 +8,20 @@ App configs live in `config/`, one folder per app. `mise.toml` is the macOS entr
 
 ### macOS
 
-Requires an Apple Silicon Mac. Log in with gh first so it creates an SSH key and adds it to GitHub.
+#### Prerequisites
+
+Install [Homebrew](https://brew.sh), then mise and gh. Log in with gh so it creates an SSH key and adds it to GitHub.
 
 ```sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
 brew install mise gh
 gh auth login -p ssh
+```
+
+#### Install
+
+```sh
 mise bootstrap --from git@github.com:EskelinenAntti/dotfiles.git
 ```
 
