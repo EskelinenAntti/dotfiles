@@ -1,8 +1,7 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 let
-  link =
-    path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/code/dotfiles/config/${path}";
+  link = path: ../../config + "/${path}";
 in
 {
   imports = [
