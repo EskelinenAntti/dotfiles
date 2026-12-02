@@ -18,7 +18,7 @@ mise bootstrap --from git@github.com:EskelinenAntti/dotfiles.git
 
 ### NixOS
 
-No clone needed. App configs are copied into the Nix store, so edits take effect after a rebuild.
+App configs are copied into the Nix store, so edits take effect after a rebuild.
 
 ```sh
 sudo nixos-rebuild switch --flake github:EskelinenAntti/dotfiles#nixos
