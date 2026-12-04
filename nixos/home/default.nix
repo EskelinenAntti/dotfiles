@@ -22,8 +22,7 @@ in
     "fish/config.fish".source = link "dot_config/fish/config.fish";
     "gh/config.yml".source = link "dot_config/gh/config.yml";
     "git/config".source = link "dot_config/git/config";
-    "rex/init.lua".source = link "dot_config/rex/init.lua";
-    "rex/.luarc.json".source = link "dot_config/rex/dot_luarc.json";
+    "rex".source = link "dot_config/rex";
     "nvim".source = link "dot_config/nvim";
   };
 
