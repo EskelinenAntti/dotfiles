@@ -1,8 +1,8 @@
 # dotfiles
 
-User config for macOS and NixOS. macOS uses [mise dotfiles](https://mise.jdx.dev/dotfiles.html) and [mise bootstrap](https://mise.jdx.dev/bootstrap.html). NixOS uses the flake in this repo.
+User config for macOS and NixOS. macOS uses [chezmoi](https://www.chezmoi.io) for configs and a [Brewfile](https://docs.brew.sh/Brew-Bundle-and-Brewfile) for packages. NixOS uses the flake in this repo.
 
-App configs live in `config/`, one folder per app. `mise.toml` is the macOS entry point and `flake.nix` the NixOS one.
+App configs live in `home/`, in [chezmoi's source layout](https://www.chezmoi.io/reference/source-state-attributes/) (`dot_config/fish` is `~/.config/fish`). Both chezmoi and the NixOS flake read them from there.
 
 ## Bootstrap
 
@@ -10,18 +10,20 @@ App configs live in `config/`, one folder per app. `mise.toml` is the macOS entr
 
 #### Prerequisites
 
-Install [Homebrew](https://brew.sh), then mise.
+Install [Homebrew](https://brew.sh), then chezmoi.
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 eval "$(/opt/homebrew/bin/brew shellenv)"
-brew install mise
+brew install chezmoi
 ```
 
 #### Install
 
+This copies the configs, runs `brew bundle` and sets fish as the login shell.
+
 ```sh
-mise bootstrap --from https://github.com/EskelinenAntti/dotfiles.git
+chezmoi init --apply https://github.com/EskelinenAntti/dotfiles.git
 ```
 
 ### NixOS
