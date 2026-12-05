@@ -2,7 +2,7 @@
 
 User config for macOS and NixOS. Both use [chezmoi](https://www.chezmoi.io) for configs. App configs live in `home/`, in [chezmoi's source layout](https://www.chezmoi.io/reference/source-state-attributes/) (`dot_config/git` is `~/.config/git`).
 
-Packages are [declared](https://www.chezmoi.io/user-guide/advanced/install-packages-declaratively/) in `home/.chezmoidata/packages.toml`. On macOS chezmoi installs `packages.darwin` with Homebrew. On NixOS the flake installs `packages.nix` from nixpkgs and `packages.nix-unstable` from nixpkgs-unstable. The NixOS system, shell and services are configured in the flake.
+Packages are [declared](https://www.chezmoi.io/user-guide/advanced/install-packages-declaratively/) in `home/.chezmoidata/packages.toml`. On macOS chezmoi installs `packages.darwin` with Homebrew. On NixOS the flake installs `packages.nix.stable` from nixpkgs and `packages.nix.unstable` from nixpkgs-unstable. The NixOS system, shell and services are configured in the flake.
 
 ## Bootstrap
 

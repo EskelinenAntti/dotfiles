@@ -60,7 +60,7 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
-    users.antti = ./home;
+    users.antti = ./home.nix;
   };
 
   nixpkgs = {
