@@ -24,7 +24,7 @@ brew "vscode-langservers-extracted"
 brew "yaml-language-server"
 brew "tailwindcss-language-server"
 brew "metals"
-brew "jetbrains/utils/kotlin-lsp"
+brew "jetbrains/utils/kotlin-lsp", trusted: true
 brew "clang-format"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
