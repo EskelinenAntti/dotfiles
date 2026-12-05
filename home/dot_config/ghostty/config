@@ -1,0 +1,63 @@
+command = /opt/homebrew/bin/tmux new-session -A -s main
+
+keybind = shift+cmd+n=new_window
+keybind = shift+cmd+w=close_window
+keybind = cmd+enter=unbind
+
+keybind = cmd+n=text:\x00N
+keybind = cmd+k=text:\x00s
+
+keybind = cmd+t=text:\x00c
+keybind = alt+cmd+w=text:\x00q
+keybind = ctrl+tab=text:\x00n
+keybind = shift+cmd+]=text:\x00n
+keybind = ctrl+shift+tab=text:\x00p
+keybind = shift+cmd+[=text:\x00p
+keybind = cmd+digit_1=text:\x001
+keybind = cmd+digit_2=text:\x002
+keybind = cmd+digit_3=text:\x003
+keybind = cmd+digit_4=text:\x004
+keybind = cmd+digit_5=text:\x005
+keybind = cmd+digit_6=text:\x006
+keybind = cmd+digit_7=text:\x007
+keybind = cmd+digit_8=text:\x008
+keybind = cmd+digit_9=text:\x009
+keybind = ctrl+shift+up=text:\x00B
+keybind = ctrl+shift+down=text:\x00F
+
+keybind = cmd+d=text:\x00%
+keybind = shift+cmd+right=text:\x00%
+keybind = shift+cmd+d=text:\x00\x22
+keybind = shift+cmd+down=text:\x00\x22
+keybind = shift+cmd+left=text:\x00V
+keybind = shift+cmd+up=text:\x00S
+
+keybind = alt+cmd+left=text:\x00h
+keybind = alt+cmd+down=text:\x00j
+keybind = alt+cmd+up=text:\x00k
+keybind = alt+cmd+right=text:\x00l
+keybind = alt+cmd+h=text:\x00h
+keybind = alt+cmd+j=text:\x00j
+keybind = alt+cmd+k=text:\x00k
+keybind = alt+cmd+l=text:\x00l
+keybind = cmd+]=text:\x00\t
+keybind = cmd+[=text:\x00\x1b[Z
+
+keybind = alt+shift+cmd+left=text:\x00H
+keybind = alt+shift+cmd+down=text:\x00J
+keybind = alt+shift+cmd+up=text:\x00K
+keybind = alt+shift+cmd+right=text:\x00L
+keybind = alt+shift+cmd+h=text:\x00H
+keybind = alt+shift+cmd+j=text:\x00J
+keybind = alt+shift+cmd+k=text:\x00K
+keybind = alt+shift+cmd+l=text:\x00L
+
+keybind = shift+cmd+enter=text:\x00z
+keybind = cmd+w=text:\x00x
+
+keybind = shift+cmd+c=text:\x00[
+keybind = cmd+f=text:\x00/
+keybind = cmd+page_up=text:\x00\x1b[5~
+keybind = cmd+page_down=text:\x00\x1b[6~
+keybind = cmd+home=text:\x00\x1b[1~
+keybind = cmd+end=text:\x00\x1b[4~
