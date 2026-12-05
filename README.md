@@ -20,7 +20,7 @@ brew install chezmoi
 
 #### Install
 
-This copies the configs, runs `brew bundle` and sets fish as the login shell.
+Install packages and copy the configs. The shell is macOS's default zsh.
 
 ```sh
 chezmoi init --apply https://github.com/EskelinenAntti/dotfiles.git

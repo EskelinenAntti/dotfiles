@@ -1,7 +1,0 @@
-{{ if eq .chezmoi.os "darwin" -}}
-#!/bin/bash
-set -euo pipefail
-fish=/opt/homebrew/bin/fish
-grep -qxF "$fish" /etc/shells || echo "$fish" | sudo tee -a /etc/shells >/dev/null
-[ "$(dscl . -read ~/ UserShell | awk '{print $2}')" = "$fish" ] || chsh -s "$fish"
-{{ end -}}

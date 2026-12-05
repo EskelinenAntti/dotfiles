@@ -19,7 +19,7 @@ in
   ];
 
   xdg.configFile = {
-    "fish/config.fish".source = link "dot_config/fish/config.fish";
+    "fish/config.fish".source = ./fish/config.fish;
     "gh/config.yml".source = link "dot_config/gh/config.yml";
     "git/config".source = link "dot_config/git/config";
     "rex".source = link "dot_config/rex";

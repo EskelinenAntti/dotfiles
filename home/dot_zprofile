@@ -1,0 +1,4 @@
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+export EDITOR=nvim
+export FZF_DEFAULT_OPTS="--walker-skip .git,node_modules,target,build"

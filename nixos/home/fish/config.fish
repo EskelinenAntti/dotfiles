@@ -1,5 +1,3 @@
-fish_add_path /opt/homebrew/bin /opt/homebrew/sbin
-
 set -gx EDITOR nvim
 set -gx FZF_DEFAULT_OPTS "--walker-skip .git,node_modules,target,build"
 
