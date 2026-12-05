@@ -4,6 +4,7 @@
   programs.neovim = {
     enable = true;
     sideloadInitLua = true;
+    defaultEditor = true;
     extraPackages = with pkgs; [
       bash-language-server
       clang-tools
