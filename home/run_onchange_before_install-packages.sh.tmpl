@@ -1,7 +1,7 @@
 {{ if eq .chezmoi.os "darwin" -}}
 #!/bin/bash
 
-brew bundle --quiet --file=/dev/stdin <<EOF
+brew bundle --quiet --no-upgrade --file=/dev/stdin <<EOF
 {{ range .packages.darwin.brew.formulas -}}
 brew {{ . | quote }}, trusted: true
 {{ end -}}
