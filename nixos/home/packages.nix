@@ -1,10 +1,9 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 let
-  data = builtins.fromTOML (builtins.readFile ../../home/.chezmoidata/packages.toml);
+  inherit (builtins.fromTOML (builtins.readFile ../../home/.chezmoidata/packages.toml)) packages;
 in
 {
-  home.packages = map (
-    name: lib.getAttrFromPath (lib.splitString "." name) pkgs
-  ) data.packages.linux.nix;
+  home.packages =
+    map (name: pkgs.${name}) packages.nix ++ map (name: pkgs.unstable.${name}) packages.nix-unstable;
 }

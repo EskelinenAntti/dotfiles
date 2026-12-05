@@ -36,7 +36,7 @@ casks = [
   "codex",
 ]
 
-[packages.linux]
+[packages]
 nix = [
   "chezmoi",
   "git",
@@ -60,6 +60,8 @@ nix = [
   "tailwindcss-language-server",
   "metals",
   "clang-tools",
-  "unstable.claude-code",
-  "unstable.codex",
+]
+nix-unstable = [
+  "claude-code",
+  "codex",
 ]
