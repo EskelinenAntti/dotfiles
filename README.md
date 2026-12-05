@@ -10,11 +10,9 @@ App configs live in `home/`, in [chezmoi's source layout](https://www.chezmoi.io
 
 #### Prerequisites
 
-Install [Homebrew](https://brew.sh), then chezmoi.
+[Homebrew](https://brew.sh) installed and on `PATH`. Then install chezmoi.
 
 ```sh
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-eval "$(/opt/homebrew/bin/brew shellenv)"
 brew install chezmoi
 ```
 
