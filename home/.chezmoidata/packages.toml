@@ -30,10 +30,12 @@ formulas = [
   "clang-format",
   "zsh-autosuggestions",
   "zsh-syntax-highlighting",
+  "tmux",
 ]
 casks = [
   "claude-code",
   "codex",
+  "ghostty",
 ]
 
 [packages.nix]
