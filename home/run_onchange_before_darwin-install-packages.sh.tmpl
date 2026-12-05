@@ -1,14 +1,4 @@
 #!/bin/bash
 
-brew bundle --file=/dev/stdin <<EOF
-{{ range .packages.darwin.brew.formulas -}}
-{{ if kindIs "string" . -}}
-brew {{ . | quote }}
-{{ else -}}
-brew {{ .name | quote }}{{ if .trusted }}, trusted: true{{ end }}
-{{ end -}}
-{{ end -}}
-{{ range .packages.darwin.brew.casks -}}
-cask {{ . | quote }}
-{{ end -}}
-EOF
+brew install {{ .packages.darwin.brew.formulas | join " " }}
+brew install --cask {{ .packages.darwin.brew.casks | join " " }}

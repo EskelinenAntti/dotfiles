@@ -26,7 +26,7 @@ formulas = [
   "yaml-language-server",
   "tailwindcss-language-server",
   "metals",
-  { name = "jetbrains/utils/kotlin-lsp", trusted = true },
+  "jetbrains/utils/kotlin-lsp",
   "clang-format",
   "zsh-autosuggestions",
   "zsh-syntax-highlighting",
