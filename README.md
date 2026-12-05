@@ -1,6 +1,6 @@
 # dotfiles
 
-User config for macOS and NixOS. macOS uses [chezmoi](https://www.chezmoi.io) for configs and a [Brewfile](https://docs.brew.sh/Brew-Bundle-and-Brewfile) for packages. NixOS uses the flake in this repo.
+User config for macOS and NixOS. macOS uses [chezmoi](https://www.chezmoi.io) for configs and [declares Homebrew packages](https://www.chezmoi.io/user-guide/advanced/install-packages-declaratively/) in `home/.chezmoidata/packages.yaml`. NixOS uses the flake in this repo.
 
 App configs live in `home/`, in [chezmoi's source layout](https://www.chezmoi.io/reference/source-state-attributes/) (`dot_config/fish` is `~/.config/fish`). Both chezmoi and the NixOS flake read them from there.
 

@@ -1,3 +1,0 @@
-#!/bin/bash
-# Brewfile hash: {{ include (joinPath .chezmoi.workingTree "Brewfile") | sha256sum }}
-brew bundle --file={{ joinPath .chezmoi.workingTree "Brewfile" | quote }}
