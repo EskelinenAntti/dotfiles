@@ -1,8 +1,8 @@
 # dotfiles
 
-User config for macOS and NixOS. macOS uses [chezmoi](https://www.chezmoi.io) for configs and [declares Homebrew packages](https://www.chezmoi.io/user-guide/advanced/install-packages-declaratively/) in `home/.chezmoidata/packages.yaml`. NixOS uses the flake in this repo.
+User config for macOS and NixOS. Both use [chezmoi](https://www.chezmoi.io) for configs. App configs live in `home/`, in [chezmoi's source layout](https://www.chezmoi.io/reference/source-state-attributes/) (`dot_config/git` is `~/.config/git`).
 
-App configs live in `home/`, in [chezmoi's source layout](https://www.chezmoi.io/reference/source-state-attributes/) (`dot_config/fish` is `~/.config/fish`). Both chezmoi and the NixOS flake read them from there.
+Packages are [declared](https://www.chezmoi.io/user-guide/advanced/install-packages-declaratively/) in `home/.chezmoidata/packages.toml`. On macOS chezmoi installs `packages.darwin` with Homebrew. On NixOS the flake installs `packages.nix.stable` from nixpkgs and `packages.nix.unstable` from nixpkgs-unstable. The NixOS system, shell and services are configured in the flake.
 
 ## Bootstrap
 
@@ -26,7 +26,7 @@ chezmoi init --apply https://github.com/EskelinenAntti/dotfiles.git
 
 ### NixOS
 
-App configs are copied into the Nix store, so edits take effect after a rebuild.
+The rebuild runs `chezmoi apply` from the flake source, so config edits take effect after a rebuild. It overwrites local changes to managed files.
 
 ```sh
 sudo nixos-rebuild switch --flake github:EskelinenAntti/dotfiles#nixos
