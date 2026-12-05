@@ -26,11 +26,10 @@ chezmoi init --apply https://github.com/EskelinenAntti/dotfiles.git
 
 ### NixOS
 
-Install packages, then copy the configs.
+The rebuild runs `chezmoi apply` from the flake source, so config edits take effect after a rebuild. It overwrites local changes to managed files.
 
 ```sh
 sudo nixos-rebuild switch --flake github:EskelinenAntti/dotfiles#nixos
-chezmoi init --apply https://github.com/EskelinenAntti/dotfiles.git
 ```
 
 ## Git email
