@@ -22,7 +22,7 @@
 
 [user]
 	name = Antti Eskelinen
-	email = antti.eskelinen.dev@gmail.com
+	email = {{ if hasKey . "email" }}{{ .email }}{{ else }}antti.eskelinen.dev@gmail.com{{ end }}
 
 [include]
 	path = ~/.config/git/local

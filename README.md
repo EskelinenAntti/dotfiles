@@ -1,6 +1,8 @@
 # dotfiles
 
-User config for macOS and NixOS. Both use [chezmoi](https://www.chezmoi.io) for configs. App configs live in `home/`, in [chezmoi's source layout](https://www.chezmoi.io/reference/source-state-attributes/) (`dot_config/git` is `~/.config/git`).
+[chezmoi](https://www.chezmoi.io) configuration for macOS. NixOS is also supported, but for now it also creates the home configs via `chezmoi` to avoid duplicating everything.
+
+App configs live in `home/`, in [chezmoi's source layout](https://www.chezmoi.io/reference/source-state-attributes/) (`dot_config/git` is `~/.config/git`).
 
 Packages are [declared](https://www.chezmoi.io/user-guide/advanced/install-packages-declaratively/) in `home/.chezmoidata/packages.toml`. On macOS chezmoi installs `packages.darwin` with Homebrew. On NixOS the flake installs `packages.nix.stable` from nixpkgs and `packages.nix.unstable` from nixpkgs-unstable. The NixOS system, shell and services are configured in the flake.
 
@@ -30,12 +32,4 @@ The rebuild runs `chezmoi apply` from the flake source, so config edits take eff
 
 ```sh
 sudo nixos-rebuild switch --flake github:EskelinenAntti/dotfiles#nixos
-```
-
-## Git email
-
-To use another email on a work machine, override it in `~/.config/git/local`:
-
-```sh
-git config -f ~/.config/git/local user.email me@work.example
 ```
