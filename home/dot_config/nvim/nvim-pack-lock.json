@@ -5,8 +5,9 @@
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "fff": {
-      "rev": "00999514be020a3b5236131849c85206681cbf72",
-      "src": "https://github.com/dmtrKovalenko/fff"
+      "rev": "95fd777c2529fc7b4d7572dabff64cc07268f2c5",
+      "src": "https://github.com/dmtrKovalenko/fff",
+      "version": "'v0.11.0'"
     },
     "gitsigns.nvim": {
       "rev": "fd780920613e541cbdfac41bf711583ed49f9249",
