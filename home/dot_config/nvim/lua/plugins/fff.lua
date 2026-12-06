@@ -1,5 +1,4 @@
 local function build(path)
-	vim.notify("fff: building from source, this takes a while")
 	local result = vim.system({ "cargo", "build", "--release", "-p", "fff-nvim" }, { cwd = path }):wait()
 	assert(result.code == 0, "fff: build failed: " .. result.stderr)
 end
