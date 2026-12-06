@@ -73,6 +73,8 @@ in
     tailscaleServe.enable = true;
   };
 
+  systemd.services.rex-tailscale-serve.serviceConfig.TimeoutStartSec = "10s";
+
   nixpkgs = {
     config.allowUnfree = true;
     overlays = [
