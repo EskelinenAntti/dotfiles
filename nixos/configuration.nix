@@ -65,15 +65,17 @@ in
     text = "runuser -u antti -- ${lib.getExe pkgs.chezmoi} apply --force --source ${../home}";
   };
 
-  services.tailscale.enable = true;
-
-  services.rex.loginServer = {
+  services.rex = {
     enable = true;
-    accounts.antti.principals = [ "tailscale:antti.eskelinen.dev@gmail.com" ];
-    tailscaleServe.enable = true;
+    user = "antti";
+    group = "users";
+    tailscale = {
+      enable = true;
+      hostname = "nixos";
+    };
   };
 
-  systemd.services.rex-tailscale-serve.serviceConfig.TimeoutStartSec = "10s";
+  environment.sessionVariables.REX_SERVER = "unix:///run/rex/server.sock";
 
   nixpkgs = {
     config.allowUnfree = true;
