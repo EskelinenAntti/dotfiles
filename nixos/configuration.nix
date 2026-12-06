@@ -5,10 +5,13 @@
   ...
 }:
 
+let
+  inherit (lib.importTOML ../home/.chezmoidata/packages.toml) packages;
+in
 {
   imports = [
     ./hardware-configuration.nix
-    inputs.home-manager.nixosModules.default
+    inputs.rex.nixosModules.default
   ];
 
   boot.loader = {
@@ -52,15 +55,22 @@
       "networkmanager"
       "wheel"
     ];
-    linger = true;
     shell = pkgs.fish;
+    packages =
+      lib.attrVals packages.nix.stable pkgs ++ lib.attrVals packages.nix.unstable pkgs.unstable;
   };
 
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    extraSpecialArgs = { inherit inputs; };
-    users.antti = ./home.nix;
+  system.activationScripts.chezmoi = {
+    deps = [ "users" ];
+    text = "runuser -u antti -- ${lib.getExe pkgs.chezmoi} apply --force --source ${../home}";
+  };
+
+  services.tailscale.enable = true;
+
+  services.rex.loginServer = {
+    enable = true;
+    accounts.antti.principals = [ "tailscale:antti.eskelinen.dev@gmail.com" ];
+    tailscaleServe.enable = true;
   };
 
   nixpkgs = {
