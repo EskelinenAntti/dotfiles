@@ -1,6 +1,7 @@
 [packages.darwin.brew]
 formulas = [
   "chezmoi",
+  "git",
   "node",
   "go",
   "ruby",
@@ -34,6 +35,7 @@ formulas = [
 casks = [
   "claude-code",
   "codex",
+  "rex-app",
 ]
 
 [packages.nix]
