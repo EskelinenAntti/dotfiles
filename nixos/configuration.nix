@@ -65,6 +65,10 @@ in
     text = "runuser -u antti -- ${lib.getExe pkgs.chezmoi} apply --force --source ${../home}";
   };
 
+  systemd.tmpfiles.rules = [
+    "L+ /home/antti/.local/share/chezmoi - - - - /home/antti/code/dotfiles"
+  ];
+
   services.rex = {
     enable = true;
     user = "antti";
