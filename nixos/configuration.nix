@@ -65,9 +65,8 @@ in
     text = "runuser -u antti -- ${lib.getExe pkgs.chezmoi} apply --force --source ${../home}";
   };
 
-  systemd.tmpfiles.rules = [
-    "L+ /home/antti/.local/share/chezmoi - - - - /home/antti/code/dotfiles"
-  ];
+  systemd.tmpfiles.settings.chezmoi."/home/antti/.local/share/chezmoi"."L+".argument =
+    "/home/antti/code/dotfiles";
 
   services.rex = {
     enable = true;
