@@ -1,25 +1,30 @@
 # dotfiles
 
-[chezmoi](https://www.chezmoi.io) configuration for macOS.
+Configuration for macOS with [chezmoi](https://www.chezmoi.io) and for NixOS with a [flake](https://wiki.nixos.org/wiki/Flakes) and [home-manager](https://github.com/nix-community/home-manager).
 
-App configs live in `home/`, in [chezmoi's source layout](https://www.chezmoi.io/reference/source-state-attributes/) (`dot_config/git` is `~/.config/git`).
+App configs live in `home/`, in [chezmoi's source layout](https://www.chezmoi.io/reference/source-state-attributes/) (`dot_config/git` is `~/.config/git`). On NixOS, home-manager links the same files read-only from the Nix store.
 
-Packages are [declared](https://www.chezmoi.io/user-guide/advanced/install-packages-declaratively/) in `home/.chezmoidata/packages.toml`. chezmoi installs `packages.darwin` with Homebrew and uninstalls any formula, cask or tap not listed.
+## macOS
 
-## Bootstrap
+Packages are [declared](https://www.chezmoi.io/user-guide/advanced/install-packages-declaratively/) in `home/.chezmoidata/packages.toml`. chezmoi installs them with Homebrew and uninstalls any formula, cask or tap not listed.
 
-### Prerequisites
-
-[Homebrew](https://brew.sh) installed and on `PATH`. Then install chezmoi.
+[Homebrew](https://brew.sh) must be installed and on `PATH`. Then install chezmoi, packages and configs.
 
 ```sh
 brew install chezmoi
-```
-
-### Install
-
-Install packages and copy the configs. The shell is macOS's default zsh.
-
-```sh
 chezmoi init --apply https://github.com/EskelinenAntti/dotfiles.git
 ```
+
+## NixOS
+
+The system is in `nixos/configuration.nix`, and the user's packages, shell and configs in `nixos/home.nix`. chezmoi is not used.
+
+```sh
+git clone https://github.com/EskelinenAntti/dotfiles.git
+cd dotfiles
+sudo nixos-rebuild switch --flake .#nixos
+```
+
+On a new machine, replace `nixos/hardware-configuration.nix` with the output of `nixos-generate-config --show-hardware-config` first.
+
+Update inputs with `nix flake update` and format with `nix fmt`.

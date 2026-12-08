@@ -1,6 +1,0 @@
-{{ if ne .chezmoi.os "darwin" }}
-.zshrc
-{{ end }}
-{{ if eq .chezmoi.os "darwin" }}
-.config/fish
-{{ end }}
