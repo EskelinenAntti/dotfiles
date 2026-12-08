@@ -1,4 +1,4 @@
-[packages.darwin.brew]
+[brew]
 formulas = [
   "chezmoi",
   "git",
