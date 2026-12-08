@@ -10,7 +10,7 @@ Packages are [declared](https://www.chezmoi.io/user-guide/advanced/install-packa
 
 ### Prerequisites
 
-[Homebrew](https://brew.sh) installed and on `PATH`. Then install chezmoi.
+[Homebrew](https://brew.sh) installed. chezmoi manages `~/.zprofile`, which puts it on `PATH` with `brew shellenv`. Then install chezmoi.
 
 ```sh
 brew install chezmoi

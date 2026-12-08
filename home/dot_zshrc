@@ -6,7 +6,6 @@ SAVEHIST=50000
 setopt share_history hist_ignore_all_dups hist_ignore_space
 setopt auto_cd interactive_comments
 
-fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 autoload -Uz compinit && compinit
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
