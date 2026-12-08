@@ -18,7 +18,7 @@ brew install chezmoi
 
 ### Install
 
-Install packages and copy the configs. The shell is macOS's default zsh.
+Install packages and copy the configs. `chezmoi init` asks for the email address used in the git config. The shell is macOS's default zsh.
 
 ```sh
 chezmoi init --apply https://github.com/EskelinenAntti/dotfiles.git
