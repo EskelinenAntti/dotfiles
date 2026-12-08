@@ -60,11 +60,6 @@ in
       lib.attrVals packages.nix.stable pkgs ++ lib.attrVals packages.nix.unstable pkgs.unstable;
   };
 
-  system.activationScripts.chezmoi = {
-    deps = [ "users" ];
-    text = "runuser -u antti -- ${lib.getExe pkgs.chezmoi} apply --force --source ${../home}";
-  };
-
   systemd.tmpfiles.settings.chezmoi."/home/antti/.local/share/chezmoi"."L+".argument =
     "/home/antti/code/dotfiles";
 
