@@ -4,8 +4,6 @@
   home.packages =
     (with pkgs; [
       neovim
-      git
-      gh
       lazygit
       nodejs
       go
@@ -41,8 +39,33 @@
   xdg.configFile = {
     "nvim".source = ../home/dot_config/nvim;
     "rex".source = ../home/dot_config/rex;
-    "gh/config.yml".source = ../home/dot_config/gh/config.yml;
-    "git/config".source = ../home/dot_config/git/config;
+  };
+
+  programs.git = {
+    enable = true;
+    settings = {
+      user = {
+        name = "Antti Eskelinen";
+        email = "antti.eskelinen.dev@gmail.com";
+      };
+      fetch.prune = true;
+      init.defaultBranch = "main";
+      pull.rebase = true;
+      push.autoSetupRemote = true;
+      rebase = {
+        autoStash = true;
+        updateRefs = true;
+      };
+      rerere.enabled = true;
+      url."ssh://git@github.com/".insteadOf = "https://github.com/";
+    };
+    includes = [ { path = "~/.config/git/local"; } ];
+  };
+
+  programs.gh = {
+    enable = true;
+    settings.git_protocol = "ssh";
+    gitCredentialHelper.enable = false;
   };
 
   programs.zsh = {

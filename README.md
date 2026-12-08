@@ -2,7 +2,7 @@
 
 Configuration for macOS with [chezmoi](https://www.chezmoi.io) and for NixOS with a [flake](https://wiki.nixos.org/wiki/Flakes) and [home-manager](https://github.com/nix-community/home-manager).
 
-App configs live in `home/`, in [chezmoi's source layout](https://www.chezmoi.io/reference/source-state-attributes/) (`dot_config/git` is `~/.config/git`). On NixOS, home-manager links the same files read-only from the Nix store.
+App configs live in `home/`, in [chezmoi's source layout](https://www.chezmoi.io/reference/source-state-attributes/) (`dot_config/git` is `~/.config/git`). On NixOS, home-manager declares git and gh config natively in `nixos/home.nix`, and links Neovim, rex and Claude configs read-only from `home/`. Changes to the duplicated configs must be made in both places.
 
 ## macOS
 
