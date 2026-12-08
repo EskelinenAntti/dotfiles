@@ -1,34 +1,36 @@
-brew "chezmoi", trusted: true
-brew "git", trusted: true
-brew "node", trusted: true
-brew "go", trusted: true
-brew "ruby", trusted: true
-brew "neovim", trusted: true
-brew "rust", trusted: true
-brew "zoxide", trusted: true
-brew "starship", trusted: true
-brew "gh", trusted: true
-brew "lazygit", trusted: true
-brew "ripgrep", trusted: true
-brew "fd", trusted: true
-brew "shellcheck", trusted: true
-brew "stylua", trusted: true
-brew "lua-language-server", trusted: true
-brew "gopls", trusted: true
-brew "ruby-lsp", trusted: true
-brew "bash-language-server", trusted: true
-brew "prettier", trusted: true
-brew "pyright", trusted: true
-brew "typescript", trusted: true
-brew "typescript-language-server", trusted: true
-brew "vscode-langservers-extracted", trusted: true
-brew "yaml-language-server", trusted: true
-brew "tailwindcss-language-server", trusted: true
-brew "metals", trusted: true
-brew "jetbrains/utils/kotlin-lsp", trusted: true
-brew "clang-format", trusted: true
-brew "zsh-autosuggestions", trusted: true
-brew "zsh-syntax-highlighting", trusted: true
-cask "claude-code", trusted: true
-cask "codex", trusted: true
-cask "rex-app", trusted: true
+tap "jetbrains/utils", trusted: true
+
+brew "chezmoi"
+brew "git"
+brew "node"
+brew "go"
+brew "ruby"
+brew "neovim"
+brew "rust"
+brew "zoxide"
+brew "starship"
+brew "gh"
+brew "lazygit"
+brew "ripgrep"
+brew "fd"
+brew "shellcheck"
+brew "stylua"
+brew "lua-language-server"
+brew "gopls"
+brew "ruby-lsp"
+brew "bash-language-server"
+brew "prettier"
+brew "pyright"
+brew "typescript"
+brew "typescript-language-server"
+brew "vscode-langservers-extracted"
+brew "yaml-language-server"
+brew "tailwindcss-language-server"
+brew "metals"
+brew "jetbrains/utils/kotlin-lsp"
+brew "clang-format"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+cask "claude-code"
+cask "codex"
+cask "rex-app"
