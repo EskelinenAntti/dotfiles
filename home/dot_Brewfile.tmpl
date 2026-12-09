@@ -34,3 +34,12 @@ brew "zsh-syntax-highlighting"
 cask "claude-code"
 cask "codex"
 cask "rex-app"
+{{- range (dig "brew" "taps" (list) .) }}
+tap {{ . | quote }}
+{{- end }}
+{{- range (dig "brew" "brews" (list) .) }}
+brew {{ . | quote }}
+{{- end }}
+{{- range (dig "brew" "casks" (list) .) }}
+cask {{ . | quote }}
+{{- end }}
