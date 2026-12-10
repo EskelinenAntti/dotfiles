@@ -1,7 +1,7 @@
 {{- $email := promptStringOnce . "email" "Email address" "antti.eskelinen.dev@gmail.com" -}}
 {{- $data := dict
   "email" $email
-  "formulas" (get . "formulas" | default (list))
-  "casks" (get . "casks" | default (list)) -}}
+  "formulas" (dig "formulas" (list) .)
+  "casks" (dig "casks" (list) .) -}}
 [data]
 {{ $data | toToml }}
