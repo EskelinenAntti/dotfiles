@@ -1,4 +1,4 @@
 #!/bin/bash
-# dot_Brewfile hash: {{ include "dot_Brewfile" | sha256sum }}
+# Brewfile hash: {{ includeTemplate "dot_Brewfile.tmpl" . | sha256sum }}
 
-brew bundle install --global --quiet
+brew bundle install --global --force-cleanup --quiet

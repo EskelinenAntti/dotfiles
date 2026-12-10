@@ -1,3 +1,7 @@
 {{- $email := promptStringOnce . "email" "Email address" "antti.eskelinen.dev@gmail.com" -}}
+{{- $data := dict
+  "email" $email
+  "formulas" (dig "formulas" (list) .)
+  "casks" (dig "casks" (list) .) -}}
 [data]
-email = {{ $email | quote }}
+{{ $data | toToml }}

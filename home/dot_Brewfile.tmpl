@@ -1,5 +1,3 @@
-tap "jetbrains/utils", trusted: true
-
 brew "chezmoi"
 brew "git"
 brew "node"
@@ -27,7 +25,13 @@ brew "vscode-langservers-extracted"
 brew "yaml-language-server"
 brew "tailwindcss-language-server"
 brew "metals"
-brew "jetbrains/utils/kotlin-lsp"
+brew "jetbrains/utils/kotlin-lsp", trusted: true
 brew "clang-format"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
+{{- range .formulas }}
+brew {{ . | quote }}{{ if contains "/" . }}, trusted: true{{ end }}
+{{- end }}
+{{- range .casks }}
+cask {{ . | quote }}{{ if contains "/" . }}, trusted: true{{ end }}
+{{- end }}
