@@ -2,6 +2,7 @@
 {{- $data := dict
   "email" $email
   "formulas" (dig "formulas" (list) .)
-  "casks" (dig "casks" (list) .) -}}
+  "casks" (dig "casks" (list) .)
+  "taps" (dig "taps" (list) .) -}}
 [data]
 {{ $data | toToml }}

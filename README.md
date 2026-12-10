@@ -14,7 +14,7 @@ formulas = ["anomalyco/tap/opencode"]
 casks = ["claude"]
 ```
 
-Packages from third-party taps are written with their full name (`user/tap/name`). Their tap is added automatically, and only that one formula or cask is [trusted](https://github.com/Homebrew/brew/blob/main/docs/Tap-Trust.md), not the whole tap. Bare names stay untrusted, so they only install from official Homebrew taps. Cleanup resets Homebrew's trust store to what the Brewfile declares, so trust given by hand with `brew trust` does not last.
+Packages from third-party taps are written with their full name (`user/tap/name`). Their tap is added automatically, and only that one formula or cask is [trusted](https://github.com/Homebrew/brew/blob/main/docs/Tap-Trust.md), not the whole tap. Bare names stay untrusted, so they only install from official Homebrew taps. Trusting a formula does not trust its dependencies, so when one depends on other formulae from a tap, list that tap in a `taps` array (`taps = ["user/tap"]`) to trust all of it. Cleanup resets Homebrew's trust store to what the Brewfile declares, so trust given by hand with `brew trust` does not last.
 
 The shared git config is installed as `~/.config/git/config`. Git also reads `~/.gitconfig`, which chezmoi creates empty once and does not manage, and its settings win. Machine-specific settings, and anything tools write with `git config --global`, go there.
 
