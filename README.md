@@ -8,6 +8,12 @@ Packages are listed in `home/dot_Brewfile.tmpl`, installed as `~/.Brewfile`. Whe
 
 Machine-specific packages go in the local chezmoi config (`chezmoi edit-config`), as [template data](https://www.chezmoi.io/user-guide/manage-machine-to-machine-differences/). List them under `[data.brew]` as `formulas` and `casks` arrays. They are appended to `~/.Brewfile` and kept on re-running `chezmoi init`.
 
+```toml
+[data.brew]
+formulas = ["anomalyco/tap/opencode"]
+casks = ["claude"]
+```
+
 Packages from third-party taps are written with their full name (`user/tap/name`). Their tap is added automatically, and only that one formula or cask is [trusted](https://github.com/Homebrew/brew/blob/main/docs/Tap-Trust.md), not the whole tap. Bare names stay untrusted, so they only install from official Homebrew taps. Cleanup resets Homebrew's trust store to what the Brewfile declares, so trust given by hand with `brew trust` does not last.
 
 ## Bootstrap
