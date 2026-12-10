@@ -13,6 +13,7 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 bindkey -v
 KEYTIMEOUT=1
 
+source <(fzf --zsh)
 eval "$(zoxide init zsh --cmd cd)"
 eval "$(starship init zsh)"
 
