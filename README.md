@@ -6,12 +6,11 @@ App configs live in `home/`, in [chezmoi's source layout](https://www.chezmoi.io
 
 Packages are listed in `home/dot_Brewfile.tmpl`, installed as `~/.Brewfile`. When it changes, `chezmoi apply` runs `brew bundle install --global --force-cleanup`, which installs what is listed and uninstalls any formula, cask or tap that is not.
 
-Machine-specific packages that should stay out of this repo go in the local chezmoi config (`chezmoi edit-config`), as [template data](https://www.chezmoi.io/user-guide/manage-machine-to-machine-differences/). They are appended to `~/.Brewfile` and kept on re-running `chezmoi init`.
+Machine-specific packages that should stay out of this repo go in the local chezmoi config (`chezmoi edit-config`), as [template data](https://www.chezmoi.io/user-guide/manage-machine-to-machine-differences/). They are appended to `~/.Brewfile` and kept on re-running `chezmoi init`. Taps of fully-qualified names are added and kept automatically.
 
 ```toml
 [data.brew]
-taps = ["acme/tools"]
-brews = ["acme/tools/cli"]
+formulas = ["acme/tools/cli"]
 casks = ["slack"]
 ```
 
