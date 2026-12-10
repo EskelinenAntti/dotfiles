@@ -29,9 +29,6 @@ brew "jetbrains/utils/kotlin-lsp", trusted: true
 brew "clang-format"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
-cask "claude-code"
-cask "codex"
-cask "rex-app"
 {{- range .formulas }}
 brew {{ . | quote }}{{ if contains "/" . }}, trusted: true{{ end }}
 {{- end }}
