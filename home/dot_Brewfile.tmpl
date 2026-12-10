@@ -32,9 +32,9 @@ brew "zsh-syntax-highlighting"
 cask "claude-code"
 cask "codex"
 cask "rex-app"
-{{- range (dig "brew" "formulas" (list) .) }}
+{{- range (get . "formulas" | default (list)) }}
 brew {{ . | quote }}{{ if contains "/" . }}, trusted: true{{ end }}
 {{- end }}
-{{- range (dig "brew" "casks" (list) .) }}
+{{- range (get . "casks" | default (list)) }}
 cask {{ . | quote }}{{ if contains "/" . }}, trusted: true{{ end }}
 {{- end }}
